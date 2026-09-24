@@ -1,0 +1,76 @@
+<?php
+
+function cadastrarNotas()
+{
+    $notas = [];
+
+    for ($i = 1; $i <= 5; $i++) {
+        $nota = (float) readline("Informe a nota $i: ");
+        $notas[] = $nota;
+    }
+
+    return $notas;
+}
+
+function listarNotas($notas)
+{
+    echo PHP_EOL;
+    echo "===== NOTAS =====" . PHP_EOL;
+
+    foreach ($notas as $nota) {
+        echo number_format($nota, 2, ',', '.') . PHP_EOL;
+    }
+}
+
+function calcularMedia($notas)
+{
+    $soma = 0;
+    $quantidade = 0;
+
+    foreach ($notas as $nota) {
+        $soma = $soma + $nota;
+        $quantidade++;
+    }
+
+    return $soma / $quantidade;
+}
+
+function mostrarSituacao($media)
+{
+    if ($media >= 7) {
+        return "Bom desempenho";
+    } else {
+        return "Turma precisa melhorar";
+    }
+}
+
+
+// Programa principal
+
+$notas = cadastrarNotas();
+
+listarNotas($notas);
+
+$media = calcularMedia($notas);
+
+$soma = 0;
+
+foreach ($notas as $nota) {
+    $soma = $soma + $nota;
+}
+
+echo PHP_EOL;
+echo "Soma das notas: "
+    . number_format($soma, 2, ',', '.')
+    . PHP_EOL;
+
+echo "Quantidade de notas: 5" . PHP_EOL;
+
+echo "Media: "
+    . number_format($media, 2, ',', '.')
+    . PHP_EOL;
+
+echo "Situacao: "
+    . mostrarSituacao($media)
+    . PHP_EOL;
+

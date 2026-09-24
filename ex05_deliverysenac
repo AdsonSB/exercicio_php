@@ -1,0 +1,107 @@
+<?php
+
+$pedido = [
+    [
+        "produto" => "Hamburguer",
+        "preco" => 25,
+        "quantidade" => 2
+    ],
+    [
+        "produto" => "Refrigerante",
+        "preco" => 8,
+        "quantidade" => 1
+    ],
+    [
+        "produto" => "Batata",
+        "preco" => 20,
+        "quantidade" => 3
+    ]
+];
+
+
+function calcularSubtotal($preco, $quantidade)
+{
+    return $preco * $quantidade;
+}
+
+function listarPedido($pedido)
+{
+    echo "===== PEDIDO =====" . PHP_EOL;
+
+    foreach ($pedido as $item) {
+
+        $subtotal = calcularSubtotal(
+            $item["preco"],
+            $item["quantidade"]
+        );
+
+        echo $item["produto"] . PHP_EOL;
+
+        echo $item["quantidade"]
+            . " x R$ "
+            . number_format($item["preco"], 2, ',', '.')
+            . PHP_EOL;
+
+        echo "Subtotal: R$ "
+            . number_format($subtotal, 2, ',', '.')
+            . PHP_EOL;
+
+        echo "--------------------" . PHP_EOL;
+    }
+}
+
+function calcularTotal($pedido)
+{
+    $total = 0;
+
+    foreach ($pedido as $item) {
+
+        $total = $total + calcularSubtotal(
+            $item["preco"],
+            $item["quantidade"]
+        );
+    }
+
+    return $total;
+}
+
+function calcularDesconto($total)
+{
+    if ($total >= 100) {
+        return $total * 0.10;
+    } else {
+        return 0;
+    }
+}
+
+function mostrarResumo($total, $desconto)
+{
+    $totalFinal = $total - $desconto;
+
+    echo PHP_EOL;
+    echo "===== RESUMO =====" . PHP_EOL;
+
+    echo "Total: R$ "
+        . number_format($total, 2, ',', '.')
+        . PHP_EOL;
+
+    echo "Desconto: R$ "
+        . number_format($desconto, 2, ',', '.')
+        . PHP_EOL;
+
+    echo "Total final: R$ "
+        . number_format($totalFinal, 2, ',', '.')
+        . PHP_EOL;
+}
+
+
+// Programa principal
+
+listarPedido($pedido);
+
+$total = calcularTotal($pedido);
+
+$desconto = calcularDesconto($total);
+
+mostrarResumo($total, $desconto);
+
